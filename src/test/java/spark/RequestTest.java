@@ -1,22 +1,35 @@
 package spark;
 
-import org.junit.Before;
-import org.junit.Test;
-
-import spark.routematch.RouteMatch;
-import spark.util.SparkTestUtil;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
-import java.util.*;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import org.junit.Before;
+import org.junit.Test;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static spark.Spark.*;
+
+import static spark.Spark.after;
+import static spark.Spark.afterAfter;
+import static spark.Spark.awaitInitialization;
+import static spark.Spark.before;
+import static spark.Spark.get;
+import spark.routematch.RouteMatch;
+import spark.util.SparkTestUtil;
 
 public class RequestTest {
 
@@ -468,7 +481,7 @@ public class RequestTest {
     @Test
     public void testQueryParams() {
 
-        Map<String, String[]> params = new HashMap<>();
+        Map<String, String[]> params = new LinkedHashMap<>();
         params.put("sort", new String[]{"asc"});
         params.put("items", new String[]{"10"});
 

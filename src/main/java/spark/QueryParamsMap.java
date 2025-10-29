@@ -1,6 +1,6 @@
 package spark;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
@@ -41,7 +41,7 @@ public class QueryParamsMap {
     /**
      * Holds the nested keys
      */
-    private Map<String, QueryParamsMap> queryMap = new HashMap<>();
+    private Map<String, QueryParamsMap> queryMap = new LinkedHashMap<>();
 
     /**
      * Value(s) for this key
@@ -287,7 +287,7 @@ public class QueryParamsMap {
      * @return Map representation
      */
     public Map<String, String[]> toMap() {
-        Map<String, String[]> map = new HashMap<>();
+        Map<String, String[]> map = new LinkedHashMap<>();
 
         for (Entry<String, QueryParamsMap> key : this.queryMap.entrySet()) {
             map.put(key.getKey(), key.getValue().values);
